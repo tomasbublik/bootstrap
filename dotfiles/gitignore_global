@@ -1,0 +1,116 @@
+# ===== macOS =====
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.AppleDouble
+.LSOverride
+Icon
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# ===== JetBrains IDEs (IntelliJ, CLion, Android Studio, PyCharm, ...) =====
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.idea_modules/
+cmake-build-*/
+atlassian-ide-plugin.xml
+
+# ===== VS Code =====
+.vscode/
+*.code-workspace
+.history/
+
+# ===== Eclipse =====
+.project
+.classpath
+.settings/
+.metadata/
+bin/
+tmp/
+
+# ===== NetBeans =====
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# ===== Vim / Neovim =====
+*~
+.#*
+\#*#
+*.swp
+*.swo
+*.swn
+Session.vim
+.netrwhist
+tags
+[._]*.un~
+[._]*.s[a-v][a-z]
+[._]sw[a-p]
+
+# ===== Emacs =====
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+.projectile
+
+# ===== Sublime Text =====
+*.tmlanguage.cache
+*.tmPreferences.cache
+*.stTheme.cache
+*.sublime-workspace
+
+# ===== AI tools =====
+.claude/
+.aider*
+.cursor/
+.codeium/
+.continue/
+.windsurfrc
+
+# ===== Direnv / env =====
+.envrc.local
+.direnv/
+
+# ===== Logs & temp =====
+*.log
+*.tmp
+*.bak
+*.bak.*
+.cache/
+
+# ===== Coverage & test artefakty (per-user) =====
+.coverage
+.pytest_cache/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# ===== Node (per-user) =====
+.npm/
+.yarn/cache
+.pnpm-store/
+
+# ===== Linux (kdyby) =====
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ===== Windows (kdyby) =====
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/

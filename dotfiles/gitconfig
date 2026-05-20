@@ -1,0 +1,181 @@
+[user]
+  name = Tomáš Bublík
+  email = tomas.bubli@gmail.com
+
+[gui]
+[core]
+	autocrlf = input
+	ignorecase = false
+	gitproxy = git-proxy
+	editor = idea -e -w
+[pull]
+	rebase = true
+
+[filter "lfs"]
+	required = true
+	clean = git-lfs clean %f
+	smudge = git-lfs smudge %f
+[alias]
+	fe = fetch --all
+	fo = fetch origin
+	fom = fetch origin master:master
+	fod = fetch origin develop:develop
+
+    st = status -s
+    co = checkout
+    lbm = for-each-ref --format='%(refname:short) <- %(upstream:short)' refs/heads
+
+    cp = cherry-pick
+    br = branch
+    rb = rebase
+
+    # one-line log
+    l = log --pretty=format:%C(yellow)%h\\ %ad%Cred%d\\ %Creset%s%Cblue\\ [%cn] --decorate --date=short
+
+    #List commits in short form, with colors and branch/tag annotations.
+    ls = log --pretty=format:%C(yellow)%h%Cred%d\\ %Creset%s%Cblue\\ [%cn] --decorate
+
+    #List commits showing changed files is invoked
+    ll = log --pretty=format:%C(yellow)%h%Cred%d\\ %Creset%s%Cblue\\ [%cn] --decorate --numstat
+
+    #List oneline commits showing dates:
+    lds = log --pretty=format:%C(yellow)%h\\ %ad%Cred%d\\ %Creset%s%Cblue\\ [%cn] --decorate --date=short
+
+    #List oneline commits showing relative dates:
+    ld = log --pretty=format:%C(yellow)%h\\ %ad%Cred%d\\ %Creset%s%Cblue\\ [%cn] --decorate --date=relative
+
+    #With graph
+    lg = log --graph --abbrev-commit --decorate
+
+    #a bit nicer with graph as well
+    lgn = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+
+    #useful as well
+    lg2 = log --graph --topo-order --decorate --oneline --all
+
+    a = add
+    au = add -u
+    ap = add -p
+    c = commit --verbose
+    ca = commit -a --verbose
+    cm = commit -m
+
+    cam = commit -a -m
+    m = commit --amend --verbose
+	mn = commit --amend --no-edit
+
+	md = commit --amend --verbose --date=now
+	mnd = commit --amend --no-edit --date=now
+
+	#Show the history of a file, with diffs:
+	fl = log -u
+
+    d = diff
+    ds = diff --stat
+    dc = diff --cached
+	dw = diff --word-diff
+
+	#Show modified files in last commit:
+	dl = !git ll -1
+
+	#Show a diff last commit:
+	dlc = diff --cached HEAD^
+	dts = difftool --cached
+    dtc = difftool HEAD~1..HEAD
+
+	#Show content (full diff) of a commit given a revision
+	dr = "!f() { git diff $1^..$1; }; f"
+	lc = "!f() { git ll $1^..$1; }; f"
+	diffr = "!f() { git diff $1^..$1; }; f"
+
+    s = status
+    cob = checkout -b
+	cor = checkout -- .
+
+    # list branches sorted by last modified
+    b = !git for-each-ref --sort='-authordate' --format='%(authordate)%09%(objectname:short)%09%(refname)' refs/heads | sed -e 's-refs/heads/--'
+
+	#Find a file path in codebase:
+	f = !git ls-files | grep -i
+
+    # list aliases
+    la = !git config -l | grep alias | cut -c 7-
+
+	#Search/grep your entire codebase for a string:
+	grep = grep -Ii
+	gr = grep -Ii
+	gra = "!f() { A=$(pwd) && TOPLEVEL=$(git rev-parse --show-toplevel) && cd $TOPLEVEL && git grep --full-name -In $1 | xargs -I{} echo $TOPLEVEL/{} && cd $A; }; f"
+
+	wt = worktree
+
+	mt = mergetool
+	men = merge --no-commit
+	mea = merge --abort
+	mef = merge --ff-only
+
+	#resets the previous commit, but keeps all the changes from that commit in the working directory.
+	undo = reset HEAD~1 --mixed
+
+	#stashing
+	sl = stash list
+	#command creates a new branch with the latest stash, and then deletes the latest stash ( like stash pop).
+	#If you need a particular stash you can specify the stash id.git stash branch <name> stash@{1}
+	sb = stash branch
+	#example: git stash save “Your stash message”.
+	ss = stash save
+	#example: git stash apply stash@{1}
+	sa = stash apply
+	#example: git stash pop stash@{1}
+	sp = stash pop
+	#example: git stash show stash@{1}
+	ssh = stash show
+	sshp = stash show -p
+	# deletes all the stashes made in the repo
+	sc = stash clear
+	#example: git stash drop stash@{1}
+	sd = stash drop
+
+	#pushing Gerrit
+	pm = push origin HEAD:refs/for/master
+	pd = push origin HEAD:refs/drafts/master
+	# For the never version - WIP instead of draft
+	pw = push origin HEAD:refs/for/master%wip
+	pready = push origin HEAD:refs/for/master%ready
+[merge]
+	tool = meld
+[difftool "intellij"]
+    cmd = idea diff $LOCAL $REMOTE -e --wait
+[mergetool "intellij"]
+    cmd = idea merge $LOCAL $REMOTE $BASE $MERGED -e --wait
+    trustExitCode = true
+
+[color]
+	ui = auto
+[color "branch"]
+	current = yellow bold
+	local = green bold
+	remote = cyan bold
+[color "diff"]
+	meta = yellow bold
+	frag = magenta bold
+	old = red bold
+	new = green bold
+	whitespace = red reverse
+[color "status"]
+	added = green bold
+	changed = yellow bold
+	untracked = red bold
+[winUpdater]
+	recentlySeenVersion = 2.17.0.windows.1
+[filesystem "Oracle Corporation|1.8.0_31|-53327602"]
+	timestampResolution = 1001 microseconds
+	minRacyThreshold = 0 nanoseconds
+[push]
+	followTags = true
+	autoSetupRemote = true
+[diff]
+	guitool = meld
+[fetch]
+	prune = true
+[init]
+	defaultBranch = main
